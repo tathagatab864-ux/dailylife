@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyLife - Your Daily Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>DailyLife</h1>
+        <p>Your Everyday Life, Made Easier</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to DailyLife 👋</h2>
+            <p>Everything you need in one place.</p>
+        </section>
+
+        <div class="grid">
+
+            <section class="card">
+                <h2>✅ Daily Tasks</h2>
+                <input id="taskInput" placeholder="Enter a task">
+                <button onclick="addTask()">Add Task</button>
+                <ul id="taskList"></ul>
+            </section>
+
+            <section class="card">
+                <h2>📝 Quick Notes</h2>
+                <textarea id="noteInput" placeholder="Write your notes..."></textarea>
+                <button onclick="saveNote()">Save Note</button>
+                <ul id="notesList"></ul>
+            </section>
+
+            <section class="card">
+                <h2>🛒 Shopping List</h2>
+                <input id="shopInput" placeholder="Enter an item">
+                <button onclick="addShopping()">Add Item</button>
+                <ul id="shopList"></ul>
+            </section>
+
+            <section class="card">
+                <h2>🧮 Calculator</h2>
+                <input id="calcInput" placeholder="Example: 25+30*2">
+                <button onclick="calculate()">Calculate</button>
+                <p id="calcResult">Result: 0</p>
+            </section>
+
+            <section class="card">
+                <h2>⏰ Reminder</h2>
+                <input id="reminderText" placeholder="Reminder title">
+                <input id="reminderTime" type="datetime-local">
+                <button onclick="addReminder()">Set Reminder</button>
+                <ul id="reminderList"></ul>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>DailyLife © 2026 | Made for Everyday Life</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body><script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+    });
+}
+</script>
+</html>
